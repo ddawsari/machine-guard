@@ -169,8 +169,8 @@ def log_run(args, pipe, metrics, X_test, proba, data_path, n_rows) -> tuple[str,
         version = None
         if args.register:
             # TODO (Independent practice): register the model this run just logged.
-            #   mv = mlflow.register_model(f"runs:/{run.info.run_id}/model", REGISTERED_MODEL_NAME)
-            mv = todo("independent practice: register the model")
+            mv = mlflow.register_model(f"runs:/{run.info.run_id}/model", REGISTERED_MODEL_NAME)
+            #mv = todo("independent practice: register the model")
             version = mv.version
             client = MlflowClient()
             for key in ("git_commit", "data_md5"):  # copy lineage onto the model version itself
@@ -178,7 +178,8 @@ def log_run(args, pipe, metrics, X_test, proba, data_path, n_rows) -> tuple[str,
                                              commit if key == "git_commit" else data_md5(data_path))
             if args.alias:
                 # TODO (Independent practice): point args.alias at this version, the way you did in notebook 04.
-                todo("independent practice: set the alias")
+                #todo("independent practice: set the alias")
+                client.set_registered_model_alias(REGISTERED_MODEL_NAME, args.alias, version)
         return run.info.run_id, version
 
 
