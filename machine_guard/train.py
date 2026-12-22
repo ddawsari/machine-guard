@@ -102,9 +102,9 @@ def evaluate(y_true, y_pred) -> dict:
         "precision": precision_score(y_true, y_pred, zero_division=0),
         "f1": f1_score(y_true, y_pred),
         "accuracy": accuracy_score(y_true, y_pred),
-        "missed_failures": todo("Lab 1, step 4: missed_failures"),
-        "false_alarms": todo("Lab 1, step 4: false_alarms"),
-        "cost": todo("Lab 1, step 4: cost"),
+        "missed_failures": int(fn),
+        "false_alarms": int(fp),
+        "cost": int(fn * COST_MISSED + fp * COST_FALSE_ALARM),
     }
 
 
@@ -120,12 +120,15 @@ def train(args):
     df = load_data(str(data_path))
     # TODO (Lab 1, step 2): split df into X_train, X_test, y_train, y_test with split() from features.py
     #   (stratified 80/20, seed 42: the same 2,000 test rows as Day 1)
-    X_train, X_test, y_train, y_test = todo("Lab 1, step 2: split the data")
+    X_train, X_test, y_train, y_test = split(df)
+
 
     class_weight = None if args.class_weight == "none" else args.class_weight
     # TODO (Lab 1, step 3): build the model with build_pipeline(), passing
     #   args.model, class_weight, args.engineered and **model_settings(args); then fit it on the training rows.
-    pipe = todo("Lab 1, step 3: build the pipeline")
+    pipe = build_pipeline(args.model, class_weight, args.engineered, **model_settings(args))
+    pipe.fit(X_train, y_train)
+
 
     proba = pipe.predict_proba(X_test)[:, 1]
     pred = (proba >= THRESHOLD).astype(int)
