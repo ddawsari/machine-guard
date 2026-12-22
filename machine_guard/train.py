@@ -144,17 +144,22 @@ def log_run(args, pipe, metrics, X_test, proba, data_path, n_rows) -> tuple[str,
         #   next to model, using the same names: they are how we compare runs later.
         mlflow.log_params({
             "model": args.model,
+            "class_weight": args.class_weight,
+            "engineered": args.engineered,
+            "seed": SEED,
             "threshold": THRESHOLD,
             # every setting the estimator really used, defaults included, so nothing is left to memory
             **{k: v for k, v in pipe.named_steps["model"].get_params().items()
                if k in ("n_estimators", "min_samples_leaf", "max_depth", "max_iter")},
         })
         # TODO (Lab 2, step 3): log the metrics dict with mlflow.log_metrics(...)
-
+        mlflow.log_metrics(metrics)
         # TODO (Lab 2, step 4): add the two lineage tags, git_commit (use commit) and
         #   data_md5 (use data_md5(data_path)), to this dict.
         mlflow.set_tags({
+            "git_commit": commit,
             "git_dirty": dirty,
+            "data_md5": data_md5(data_path),
             "data_path": args.data,
             "data_rows": n_rows,
         })
