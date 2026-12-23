@@ -9,7 +9,7 @@
 FROM python:3.11-slim
 
 # 2. Link the image to your GitHub repo, so the package page shows it. Replace YOUR-GITHUB-USER.
-LABEL org.opencontainers.image.source="https://github.com/YOUR-GITHUB-USER/machine-guard"
+LABEL org.opencontainers.image.source="https://github.com/ddawsari/machine-guard"
 
 # 3. Don't write .pyc files; print logs straight away instead of buffering them.
 ENV PYTHONDONTWRITEBYTECODE=1 \
