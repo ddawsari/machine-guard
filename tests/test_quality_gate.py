@@ -21,8 +21,10 @@ def test_always_no_failure_model_fails_the_gate(sample):
     metrics = evaluate(lazy, X, y)
     # TODO (Lab 1, step 4): three asserts. Recall is 0, accuracy is above 0.9 (the accuracy trap),
     # and the model does not pass the gate.
-    pytest.skip("TODO: write the asserts")
-
+    #pytest.skip("TODO: write the asserts")
+    assert metrics["recall"] == 0
+    assert metrics["accuracy"] > 0.9
+    assert not passes_gate(metrics)
 
 def test_cost_uses_the_20_to_1_ratio():
     class Fixed:

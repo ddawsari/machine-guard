@@ -32,7 +32,10 @@ def build_schema(require_target: bool = False) -> pa.DataFrameSchema:
         #   - be inside the valid range: pa.Check.in_range(low, high)
         #   - have no gaps: nullable=False
         # Use the "type" rule above as your model.
-        pass
+        columns[name] = pa.Column(
+            float, pa.Check.in_range(low, high), nullable=False, coerce=True,
+            )
+        #pass
     columns[TARGET] = pa.Column(
         int, pa.Check.isin([0, 1]), nullable=False, coerce=True, required=require_target,
     )
